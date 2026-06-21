@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - WorkForce AI</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#f8f5ee;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+height:100vh;
+
+}
+
+.login-container{
+
+width:450px;
+
+background:white;
+
+padding:50px;
+
+border-radius:30px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+
+}
+
+.logo{
+
+font-size:32px;
+font-weight:700;
+
+color:#c79b3b;
+
+margin-bottom:10px;
+
+text-align:center;
+
+}
+
+h2{
+
+text-align:center;
+
+font-size:34px;
+
+margin-bottom:10px;
+
+color:#222;
+
+}
+
+.subtitle{
+
+text-align:center;
+
+color:#666;
+
+margin-bottom:35px;
+
+}
+
+.input-group{
+
+margin-bottom:20px;
+
+}
+
+input{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+outline:none;
+
+background:#f5f5f5;
+
+border-radius:14px;
+
+font-size:16px;
+
+}
+
+button{
+
+width:100%;
+
+padding:16px;
+
+border:none;
+
+background:#c79b3b;
+
+color:white;
+
+font-size:17px;
+
+font-weight:600;
+
+border-radius:14px;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+background:#b88b28;
+
+}
+
+.back-home{
+
+text-align:center;
+
+margin-top:20px;
+
+}
+
+.back-home a{
+
+text-decoration:none;
+
+color:#c79b3b;
+
+font-weight:600;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+<div class="logo">
+WorkForce AI
+</div>
+
+<h2>Welcome Back</h2>
+
+<p class="subtitle">
+Login to continue to your dashboard
+</p>
+
+{% with messages = get_flashed_messages() %}
+
+{% if messages %}
+
+<div class="alert alert-danger">
+
+    {{ messages[0] }}
+
+</div>
+
+{% endif %}
+
+{% endwith %}
+
+<form action="/login" method="POST">
+
+<div class="input-group">
+
+<input
+type="email"
+name="email"
+placeholder="Enter Email"
+required>
+
+</div>
+
+<div class="input-group">
+
+<input
+type="password"
+name="password"
+placeholder="Enter Password"
+required>
+
+</div>
+
+<button type="submit">
+Login
+</button>
+
+</form>
+
+<div class="back-home">
+
+<a href="/">
+← Back to Home
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

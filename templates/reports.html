@@ -1,0 +1,337 @@
+{% extends "base_admin.html" %}
+
+{% block page_title %}
+Reports
+{% endblock %}
+
+{% block content %}
+
+<!-- REPORT STATS -->
+
+<div class="stats-container">
+
+<div class="stat-card">
+    <h3>Total Workers</h3>
+    <h1>{{total_workers}}</h1>
+</div>
+
+<div class="stat-card">
+    <h3>Total Attendance</h3>
+    <h1>{{total_records}}</h1>
+</div>
+
+<div class="stat-card">
+    <h3>Present Workers</h3>
+    <h1>{{present_count}}</h1>
+</div>
+
+<div class="stat-card">
+    <h3>Checked Out</h3>
+    <h1>{{checkout_count}}</h1>
+</div>
+
+</div>
+
+<!-- CHART -->
+
+<div class="chart-card">
+
+    <h3>Attendance Overview</h3>
+
+    <div style="height:220px;">
+
+        <canvas id="attendanceChart"></canvas>
+
+    </div>
+
+</div>
+
+<!-- ANALYTICS -->
+
+<div class="chart-card">
+
+    <h3>Attendance Distribution</h3>
+
+    <div style="height:250px;">
+
+        <canvas id="doughnutChart"></canvas>
+
+    </div>
+
+</div>
+
+<div class="charts-section">
+
+<div class="chart-card">
+
+    <h3>Check Out Completion Rate</h3>
+
+    <h1 style="font-size:50px;color:#c79b3b;">
+    {{ attendance_percentage }}%
+</h1>
+
+    <p>
+        Workforce attendance rate is healthy and
+        consistent across registered workers.
+    </p>
+
+</div>
+
+<div class="chart-card">
+
+    <h3>AI Insights</h3>
+
+    <div class="insight-item">
+        ✓ Attendance system functioning normally
+    </div>
+
+    <div class="insight-item">
+        ✓ Most workers completed checkout
+    </div>
+
+    <div class="insight-item">
+        ✓ No abnormal attendance patterns detected
+    </div>
+
+</div>
+
+</div>
+
+<!-- SUMMARY -->
+
+<div class="table-card">
+<h3>Workforce Report Summary</h3>
+
+<table class="table">
+
+    <tbody>
+
+        <tr>
+            <td>Total Registered Workers</td>
+            <td><strong>{{total_workers}}</strong></td>
+        </tr>
+
+        <tr>
+            <td>Total Attendance Records</td>
+            <td><strong>{{total_records}}</strong></td>
+        </tr>
+
+        <tr>
+            <td>Present Workers</td>
+            <td><strong>{{present_count}}</strong></td>
+        </tr>
+        <tr>
+            <td>Checked Out Workers</td>
+            <td><strong>{{checkout_count}}</strong></td>
+        </tr>
+
+    </tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<div class="table-card">
+
+    <h3>Contractor Analytics</h3>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+                <th>Contractor</th>
+                <th>Total Workers</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for contractor in contractor_data %}
+
+            <tr>
+
+                <td>
+                    {{ contractor["_id"] }}
+                </td>
+
+                <td>
+                    {{ contractor["count"] }}
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="table-card">
+
+    <h3>Working Hours Analytics</h3>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+                <th>Worker Email</th>
+                <th>Date</th>
+                <th>Working Hours</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for record in working_hours_data %}
+
+            <tr>
+
+                <td>
+                    {{ record["worker_email"] }}
+                </td>
+
+                <td>
+                    {{ record["date"] }}
+                </td>
+
+                <td>
+                    {{ record["working_hours"] }}
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<script>
+
+window.onload = function() {
+
+    // Bar Chart
+
+    const canvas =
+    document.getElementById("attendanceChart");
+
+    if(canvas){
+
+        new Chart(canvas, {
+
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Present",
+                    "Checked Out"
+                ],
+
+                datasets: [{
+
+                    label: "Workers",
+
+                    data: [
+                        {{present_count}},
+                        {{checkout_count}}
+                    ],
+
+                    backgroundColor: [
+                        "#22c55e",
+                        "#3b82f6"
+                    ],
+
+                    borderRadius: 10
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins:{
+                    legend:{
+                        display:false
+                    }
+                },
+
+                scales:{
+                    y:{
+                        beginAtZero:true
+                    }
+                }
+
+            }
+
+        });
+
+    }
+
+    // Doughnut Chart
+
+    const doughnutCanvas =
+    document.getElementById("doughnutChart");
+
+    if(doughnutCanvas){
+
+        new Chart(doughnutCanvas, {
+
+            type: "doughnut",
+
+            data: {
+
+                labels: [
+                    "Present",
+                    "Checked Out"
+                ],
+
+                datasets: [{
+
+                    data: [
+                        {{present_count}},
+                        {{checkout_count}}
+                    ],
+
+                    backgroundColor: [
+                        "#22c55e",
+                        "#3b82f6"
+                    ]
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false
+
+            }
+
+        });
+
+    }
+
+};
+
+</script>
+
+{% endblock %}

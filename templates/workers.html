@@ -1,0 +1,121 @@
+{% extends "base_admin.html" %}
+
+{% block page_title %}
+Workers
+{% endblock %}
+
+{% block content %}
+
+<div class="table-card">
+<div class="table-card">
+    
+<h3>Registered Workers</h3>
+
+<div class="search-container">
+
+    <input
+        type="text"
+        id="workerSearch"
+        placeholder="Search worker by name or email..."
+        class="search-box"
+        onkeyup="searchWorkers()">
+
+</div>
+
+<table class="table">
+
+    <thead>
+
+        <tr>
+
+            <th>Name</th>
+            <th>Email</th>
+            <th>Contractor</th>
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for worker in workers %}
+
+        <tr>
+
+            <td>{{ worker["name"] }}</td>
+
+            <td>{{ worker["email"] }}</td>
+
+            <td>{{ worker["contractor"] }}</td>
+
+            <td>
+
+                <a href="/delete-worker/{{ worker['email'] }}"
+                   class="delete-btn">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+    
+
+</div>
+<div class="search-container">
+
+    <input
+        type="text"
+        id="workerSearch"
+        placeholder="Search worker by name or email..."
+        class="search-box"
+        onkeyup="searchWorkers()">
+
+</div>
+<script>
+
+function searchWorkers() {
+
+    let input =
+    document.getElementById("workerSearch");
+
+    let filter =
+    input.value.toLowerCase();
+
+    let table =
+    document.querySelector("table");
+
+    let rows =
+    table.getElementsByTagName("tr");
+
+    for(let i = 1; i < rows.length; i++) {
+
+        let rowText =
+        rows[i].textContent.toLowerCase();
+
+        if(rowText.indexOf(filter) > -1) {
+
+            rows[i].style.display = "";
+
+        }
+        else {
+
+            rows[i].style.display = "none";
+
+        }
+    }
+}
+
+</script>
+{% endblock %}

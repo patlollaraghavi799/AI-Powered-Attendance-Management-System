@@ -1,0 +1,70 @@
+{% extends "base_admin.html" %}
+
+{% block content %}
+
+<div class="table-card">
+
+    <h2>AI Attendance Prediction</h2>
+
+    <br>
+
+    <div class="stat-card">
+
+        <h3>Worker Email</h3>
+        <h2>{{ email }}</h2>
+
+    </div>
+
+    <br>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Attendance Days</h3>
+            <h1>{{ attendance_days }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Absent Days</h3>
+            <h1>{{ absent_days }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Avg Working Hours</h3>
+            <h1>{{ avg_hours }}</h1>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="chart-card">
+
+        <h3>Prediction Result</h3>
+
+        <h1 style="color:#c79b3b;">
+            {{ prediction }}
+        </h1>
+
+        <h3>
+            Risk Level:
+            {{ risk }}
+        </h3>
+
+    </div>
+
+    <br>
+
+    <div class="chart-card">
+
+        <h3>AI Recommendation</h3>
+
+        <p>
+            {{ recommendation }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

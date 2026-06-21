@@ -1,0 +1,78 @@
+{% extends "base_worker.html" %}
+
+{% block page_title %}
+Worker Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+
+    <h1>Welcome, {{name}}</h1>
+
+    <p>
+        Here's your attendance overview and quick actions.
+    </p>
+
+</div>
+
+<div class="mini-stats">
+
+    <div class="mini-card">
+    <h4>Attendance</h4>
+    <h2>{{ attendance_percentage }}%</h2>
+</div>
+
+<div class="mini-card">
+    <h4>Current Shift</h4>
+    <h2>{{ current_shift }}</h2>
+</div>
+
+<div class="mini-card">
+    <h4>Status</h4>
+    <h2>{{ status }}</h2>
+</div>
+
+</div>
+
+<div class="dashboard-grid">
+
+    <a href="/attendancepage" class="dashboard-card">
+
+        <div class="card-icon">🕒</div>
+
+        <h3>Mark Attendance</h3>
+
+        <p>
+            Check in and check out for your shift.
+        </p>
+
+    </a>
+
+    <a href="/historypage" class="dashboard-card">
+
+        <div class="card-icon">📊</div>
+
+        <h3>Attendance History</h3>
+
+        <p>
+            View attendance records and work hours.
+        </p>
+
+    </a>
+
+    <a href="/logout" class="dashboard-card">
+
+        <div class="card-icon">🚪</div>
+
+        <h3>Logout</h3>
+
+        <p>
+            Securely sign out.
+        </p>
+
+    </a>
+
+</div>
+
+{% endblock %}

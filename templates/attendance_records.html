@@ -1,0 +1,61 @@
+{% extends "base_admin.html" %}
+
+{% block page_title %}
+Attendance Records
+{% endblock %}
+
+{% block content %}
+
+<div class="table-card">
+
+    <h3>Attendance Records</h3>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Email</th>
+                <th>Date</th>
+                <th>Check In</th>
+                <th>Check Out</th>
+                <th>Hours</th>
+                <th>Shift</th>
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for record in records %}
+
+            <tr>
+
+                <td>{{ record.get("worker_email","-") }}</td>
+
+                <td>{{ record.get("date","-") }}</td>
+
+                <td>{{ record.get("checkin","-") }}</td>
+
+                <td>{{ record.get("checkout","-") }}</td>
+
+                <td>{{ record.get("working_hours","-") }}</td>
+
+                <td>{{ record.get("shift","-") }}</td>
+
+                <td>{{ record.get("status","-") }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

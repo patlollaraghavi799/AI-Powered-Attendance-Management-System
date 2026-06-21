@@ -1,0 +1,113 @@
+{% extends "base_worker.html" %}
+
+{% block page_title %}
+Attendance
+{% endblock %}
+
+{% block content %}
+
+{% with messages = get_flashed_messages() %}
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <div class="success-alert">
+
+            {{ message }}
+
+        </div>
+
+    {% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+<div class="attendance-header">
+
+    <h1>Mark Attendance</h1>
+
+    <p>
+        Select your shift and record today's attendance.
+    </p>
+
+</div>
+
+<div class="attendance-container">
+
+    <!-- Check In Card -->
+
+    <div class="attendance-card">
+
+        <div class="attendance-icon">
+            🕒
+        </div>
+
+        <h3>Check In</h3>
+
+        <form action="/checkin" method="POST">
+
+            <label>Select Shift</label>
+
+            <select name="shift" class="shift-select">
+
+                <option value="Morning">
+                    Morning
+                </option>
+
+                <option value="Afternoon">
+                    Afternoon
+                </option>
+
+                <option value="Night">
+                    Night
+                </option>
+
+            </select>
+
+            <button type="submit"
+                    class="attendance-btn">
+
+                Check In
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Check Out Card -->
+
+    <div class="attendance-card">
+
+        <div class="attendance-icon">
+            🚪
+        </div>
+
+        <h3>Check Out</h3>
+
+        <p>
+            End your work session and save working hours.
+        </p>
+
+        <form action="/checkout" method="POST">
+
+            <button type="submit"
+                    class="checkout-btn">
+
+                Check Out
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<a href="/download-report"
+   class="attendance-btn">
+   Download Report
+</a>
+
+{% endblock %}

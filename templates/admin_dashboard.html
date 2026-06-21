@@ -1,0 +1,143 @@
+{% extends "base_admin.html" %}
+
+{% block page_title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<!-- STATS -->
+
+<div class="stats-container">
+
+    <div class="stat-card">
+        <h3>Total Workers</h3>
+        <h1>{{total_workers}}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Present Today</h3>
+        <h1>{{present_count}}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Checked Out</h3>
+        <h1>{{checkout_count}}</h1>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Attendance</h3>
+        <h1>{{total_records}}</h1>
+    </div>
+
+</div>
+
+<!-- ANALYTICS -->
+
+<div class="charts-section">
+
+    <div class="chart-card">
+
+        <h3>Attendance Analytics</h3>
+
+        <p>
+            Present Workers: {{present_count}}
+        </p>
+
+        <br>
+
+        <p>
+            Checked Out Workers: {{checkout_count}}
+        </p>
+
+        <br>
+
+        <p>
+            Total Records: {{total_records}}
+        </p>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h3>AI Insights</h3>
+
+        <p>
+            ✓ Attendance system functioning normally
+        </p>
+
+        <br>
+
+        <p>
+            ✓ Most workers completed checkout
+        </p>
+
+        <br>
+
+        <p>
+            ✓ Workforce activity is being tracked
+        </p>
+
+    </div>
+
+</div>
+<div class="table-card">
+
+    <h3>Recent Attendance Activity</h3>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Email</th>
+                <th>Date</th>
+                <th>Shift</th>
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for record in recent_records %}
+
+            <tr>
+
+                <td>{{ record.get("worker_email","-") }}</td>
+
+                <td>{{ record.get("date","-") }}</td>
+
+                <td>{{ record.get("shift","-") }}</td>
+
+                <td>
+
+                    {% if record.get("status") == "Present" %}
+
+                        <span class="status-present">
+                            Present
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-checkout">
+                            Checked Out
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
